@@ -64,12 +64,17 @@
 
 #include <stdlib.h>  // for size_t.
 #include <stdint.h>
-#include <utility>
 
 typedef uint8_t uint8;
 typedef uint32_t uint32;
 typedef uint64_t uint64;
-typedef std::pair<uint64, uint64> uint128;
+
+struct uint128 {
+  uint64 first;
+  uint64 second;
+  uint128() : first(0), second(0) {}
+  uint128(uint64 f, uint64 s) : first(f), second(s) {}
+};
 
 inline uint64 Uint128Low64(const uint128& x) { return x.first; }
 inline uint64 Uint128High64(const uint128& x) { return x.second; }
